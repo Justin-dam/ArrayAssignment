@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body{
+        background-color: black;
+        /* animation: backgroundColorChange 3s linear infinite; */
+
+      }
+            /* @keyframes backgroundColorChange {
+        0% {
+          background-color:  red;
+        }
+        25% {
+          background-color: blue;
+          border: 5px inset blue;
+        }
+        50% {
+          background-color: green;
+        }
+        75% {
+          background-color: orange;
+          border: 5px inset orange;
+        }
+        100% {
+          background-color: red;
+        }
+      } */
+      button {
+        padding: 12px;
+        border: 1px solid white;
+        background-color: black;
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: rgba(128, 0, 128, 0.836);
+      }
+      .main-bodyController{
+        margin: auto;
+        width: 30%;
+        background-color: black;
+        box-shadow: 2px 2px 2px 2px rgba(255, 255, 255, 0.116);
+        height: 60vh;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+      }
+      h1{
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    
+    <div class="whole-bodyController">
+    <div class="main-bodyController">
+      <input type="number" id="inputTag" />
+      <button onclick="addmemb()">input value</button>
+      <button onclick="removememb()">remove last value</button>
+      <input type="Number" id="secondInput" />
+      <button onclick="clickMe()">remove index values</button>
+      <h1 id="head"></h1>
+      </div>
+    </div>
+  </body>
+</html>
+<script>
+  let arrs = [];
+  let inputTag = document.getElementById("inputTag");
+  let head = document.getElementById('head')
+
+  function addmemb() {
+    if (!inputTag.value.trim()) {
+      alert("please enter value");
+    } else {
+      arrs.push(inputTag.value.trim());
+      console.log(arrs);
+    head.innerHTML = arrs
+
+    }
+  }
+
+  function removememb() {
+    arrs.pop(inputTag.value.trim());
+    console.log(arrs);
+    head.innerHTML = arrs
+  }
+  function clickMe() {
+    let secondInput = document.getElementById("secondInput");
+    if (secondInput.value.trim() === "") {
+      alert("input value");
+    } else {
+      arrs.splice(secondInput.value.trim(), 1);
+      console.log(arrs);
+      head.innerHTML = arrs
+    }
+  }
+</script>
